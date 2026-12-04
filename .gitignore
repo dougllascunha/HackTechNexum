@@ -1,0 +1,9 @@
+.env
+backend/.env
+.venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+app/.dart_tool/
+app/build/
+.DS_Store
