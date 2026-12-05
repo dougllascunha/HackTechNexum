@@ -9,7 +9,7 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const espera = (ms) => new Promise((r) => setTimeout(r, calmo ? 0 : ms));
-const API_BASE = document.querySelector('meta[name="api-base"]')?.content || window.location.origin;
+const API_BASE ="http://127.0.0.1:8000";
 
 function criar(tag, texto, classe) {
   const el = document.createElement(tag);
