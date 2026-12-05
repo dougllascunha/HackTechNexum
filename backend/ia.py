@@ -9,7 +9,7 @@ from fontes import FONTES
 from prompts import PROMPT_EXTRACAO, PROMPT_EXPLICACAO
 
 client = genai.Client()          # lê GEMINI_API_KEY do ambiente
-MODELO = "gemini-3.8-flash"      # confirme o nome no AI Studio
+MODELO = "gemini-3.5-flash"      # confirme o nome no AI Studio
 
 
 class ErroAnalise(Exception):
