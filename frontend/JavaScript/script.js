@@ -10,3 +10,12 @@ botao.addEventListener("click", () => {
 
     alert("Tributo IA - Teste realizado com sucesso!");
 });
+
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker
+            .register("../PWA/sw.js")
+            .then(() => console.log("PWA registrado com sucesso"))
+            .catch(error => console.error("Erro:", error));
+    });
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Tributo IA",
+  "short_name": "TributoIA",
+  "description": "Assistente tributário inteligente",
+  "start_url": "../html/index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f4c81",
+  "orientation": "portrait"
+}

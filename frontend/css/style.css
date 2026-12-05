@@ -36,3 +36,36 @@
     /* Container */
     --max-width: 1200px;
 }
+
+body {
+    background: var(--background-color);
+    color: var(--text-color);
+    font-family: var(--font-primary);
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    color: var(--secondary-color);
+    font-size: 4rem;
+    text-shadow: 0 0 20px var(--secondary-color);
+}
+
+button {
+    background: var(--primary-color);
+    color: var(--text-color);
+
+    border: none;
+    border-radius: var(--border-radius);
+
+    padding: 12px 24px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--secondary-color);
+}
