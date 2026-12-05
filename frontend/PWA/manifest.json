@@ -8,6 +8,7 @@
   "background_color": "#0f172a",
   "theme_color": "#0f4c81",
   "orientation": "portrait",
+  
    "icons": [
     {
       "src": "../imagens/logoX192.png",
