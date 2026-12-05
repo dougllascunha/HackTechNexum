@@ -1,0 +1,20 @@
+CONSULTA: 04/12/2026 (a partir de trechos retornados por busca; confirmar nas páginas oficiais)
+ 
+PARCELAR DÉBITOS - PESSOA FÍSICA
+Documento indicado: número do CPF.
+Acesso com senha do Portal da Receita, conta gov.br ou certificado digital.
+Fonte: https://www.receita.fazenda.df.gov.br/aplicacoes/CartaServicos/servico.cfm?codTipoPessoa=6&codServico=427&codSubCategoria=193
+ 
+PARCELAR DÉBITOS - PESSOA JURÍDICA
+Documento indicado: e-CNPJ.
+Fonte: https://www.receita.fazenda.df.gov.br/aplicacoes/CartaServicos/servico.cfm?codTipoPessoa=7&codServico=483&codSubCategoria=192
+ 
+ATENDIMENTO NO NA HORA (página antiga, confirmar antes de ir)
+Documento do veículo ou RENAVAM.
+CPF.
+Fonte: https://www.nahora.df.gov.br/secretaria-de-estado-de-fazenda-do-distrito-federal
+ 
+OBSERVAÇÃO
+As páginas de parcelamento tratam de débitos com a Fazenda do DF em geral e não são exclusivas do IPVA.
+Subsecretaria de Modernização do Atendimento Imediato ao Cidadão
+Secretaria de Estado de Economia - Subsecretaria de Modernização ...
