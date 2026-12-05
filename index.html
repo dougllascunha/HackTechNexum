@@ -48,9 +48,9 @@
 
       <div class="bloco">
         <h2>O que você precisa agora?</h2>
-        <a class="atalho" href="#perguntar"><svg><use href="#i-chat"/></svg><span><b>Tirar uma dúvida</b>Pergunte do seu jeito</span></a>
-        <a class="atalho" href="#documento"><svg><use href="#i-doc"/></svg><span><b>Entender um documento</b>Veja o que pede atenção</span></a>
-        <a class="atalho" href="#caminho"><svg><use href="#i-rota"/></svg><span><b>Saber o que fazer</b>Passos e canais oficiais</span></a>
+        <a class="atalho" href="#perguntar" ><svg><use href="#i-chat"/></svg><span><b>Tirar uma dúvida</b>Pergunte do seu jeito</span></a>
+        <a class="atalho" href="#documento" ><svg><use href="#i-doc"/></svg><span><b>Entender um documento</b>Veja o que pede atenção</span></a>
+        <a class="atalho" href="#caminho"   ><svg><use href="#i-rota"/></svg><span><b>Saber o que fazer</b>Passos e canais oficiais</span></a>
       </div>
     </section>
 
@@ -69,16 +69,18 @@
 
     <section class="tela" id="documento" aria-labelledby="h-documento">
       <h1 id="h-documento" tabindex="-1">Entenda um documento</h1>
-      <p>Escolha um exemplo. Nenhum arquivo real é enviado.</p>
+      <p>Envie uma notificação em PDF, PNG, JPG ou WEBP (até 5 MB).</p>
       <div class="escolhas">
-        <button type="button" data-doc="0" aria-pressed="false">Aviso de IPVA</button>
-        <button type="button" data-doc="1" aria-pressed="false">Guia do MEI</button>
+        <label class="escolher" for="arquivo">Selecionar documento</label>
+        <input class="sr" id="arquivo" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp">
+        <button id="analisar" type="button" disabled>Analisar documento</button>
       </div>
+      <p id="arquivo-selecionado" aria-live="polite">Nenhum arquivo selecionado.</p>
       <div class="scanner" id="scanner" aria-hidden="true">
         <i></i><i></i><i class="curta"></i><i></i><i class="marcada"></i><i></i><i class="curta"></i>
         <div class="luz"></div>
       </div>
-      <p id="status" role="status">Toque em um exemplo para analisar.</p>
+      <p id="status" role="status">Selecione um documento para começar.</p>
       <div id="resultado" hidden>
         <dl class="achados" id="achados"></dl>
         <a class="botao azul" href="#caminho">Ver o que fazer</a>

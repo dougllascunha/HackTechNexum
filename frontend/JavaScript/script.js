@@ -1,18 +1,15 @@
-// Respostas prontas do chat e documentos de demonstração.
+// Respostas prontas de demonstração para o chat.
 const PERGUNTAS = {
   'O que é IPVA?': ['É um imposto cobrado todo ano de quem tem um veículo.', 'Lei nº 7.431/1985, que institui o IPVA no DF'],
   'Sou MEI. O que pago?': ['Uma guia mensal chamada DAS, com vencimento no dia 20. Há também a declaração anual (DASN-SIMEI), até 31 de maio.', 'Lei Complementar nº 123/2006'],
   'Imposto e taxa são iguais?': ['Não. O imposto não está ligado a um serviço específico para você. A taxa é cobrada por um serviço público ou por uma fiscalização.', 'Código Tributário Nacional, artigos 16 e 77']
 };
-const DOCS = [
-  [['O que é', 'Consta um pagamento de IPVA em aberto.'], ['O que encontramos', 'Ano: 2025\nValor fictício: R$ 850,00'], ['Atenção', 'Se você já pagou, separe o comprovante. A baixa do pagamento pode não ter ocorrido.']],
-  [['O que é', 'Há guias mensais do MEI que não aparecem como pagas.'], ['O que encontramos', 'Meses fictícios: março e abril de 2026\nSituação: em aberto'], ['Atenção', 'Guias atrasadas têm multa e juros. Gere uma guia atualizada no portal oficial.']]
-];
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const espera = (ms) => new Promise((r) => setTimeout(r, calmo ? 0 : ms));
+const API_BASE = document.querySelector('meta[name="api-base"]')?.content || window.location.origin;
 
 function criar(tag, texto, classe) {
   const el = document.createElement(tag);
@@ -92,30 +89,119 @@ $('#form').onsubmit = (e) => {
   $('#campo').value = '';
 };
 
-// Análise simulada de documento
-let pedido = 0;
-$$('[data-doc]').forEach((botao) => {
-  botao.onclick = async () => {
-    const meu = ++pedido; // ignora uma análise anterior se o usuário trocar de documento
-    $$('[data-doc]').forEach((b) => b.setAttribute('aria-pressed', b === botao));
-    const scanner = $('#scanner');
-    $('#resultado').hidden = true;
-    scanner.classList.remove('lendo', 'pronto');
-    void scanner.offsetWidth; // reinicia a animação
-    scanner.classList.add('lendo');
-    $('#status').textContent = 'Lendo o documento…';
-    await espera(2200);
-    if (meu !== pedido) return;
+// Envia o documento para a API FastAPI e apresenta os dados retornados.
+const arquivo = $('#arquivo');
+const botaoAnalisar = $('#analisar');
+const scanner = $('#scanner');
+
+arquivo.addEventListener('change', () => {
+  const selecionado = arquivo.files[0];
+  $('#arquivo-selecionado').textContent = selecionado
+    ? selecionado.name
+    : 'Nenhum arquivo selecionado.';
+  botaoAnalisar.disabled = !selecionado;
+  $('#resultado').hidden = true;
+  $('#status').textContent = selecionado
+    ? 'Documento selecionado. Toque em analisar.'
+    : 'Selecione um documento para começar.';
+});
+
+function adicionarCampo(titulo, valor) {
+  if (valor === null || valor === undefined || valor === '') return;
+  if (Array.isArray(valor) && valor.length === 0) return;
+  const item = document.createElement('div');
+  const descricao = document.createElement('dd');
+  descricao.textContent = Array.isArray(valor) ? valor.join('\n') : String(valor);
+  item.append(criar('dt', titulo), descricao);
+  $('#achados').append(item);
+}
+
+function mostrarAnalise(dados) {
+  const achados = $('#achados');
+  achados.replaceChildren();
+  adicionarCampo('Tributo identificado', dados.tipo);
+  adicionarCampo(
+    'Valor identificado',
+    dados.valor == null
+      ? null
+      : new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(dados.valor)
+  );
+  adicionarCampo('Prazo identificado', dados.prazo);
+  adicionarCampo('Resumo', dados.resumo);
+  adicionarCampo('Próximos passos', dados.proximos_passos);
+  adicionarCampo('Documentos necessários', dados.documentos_necessarios);
+  if (dados.tem_resposta !== undefined) {
+    adicionarCampo('Resposta baseada em fonte', dados.tem_resposta ? 'Sim' : 'Não');
+  }
+  adicionarCampo('Aviso', dados.aviso);
+
+  if (dados.fontes?.length) {
+    const item = document.createElement('div');
+    item.append(criar('dt', 'Fontes'));
+    const descricao = document.createElement('dd');
+    dados.fontes.forEach((fonte) => {
+      if (typeof fonte.link !== 'string' || !/^https?:\/\//i.test(fonte.link)) return;
+      const link = document.createElement('a');
+      link.href = fonte.link;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = `${fonte.orgao || 'Fonte oficial'} — consultar`;
+      descricao.append(link, document.createElement('br'));
+    });
+    item.append(descricao);
+    achados.append(item);
+  }
+  $('#resultado').hidden = false;
+}
+
+botaoAnalisar.addEventListener('click', async () => {
+  const selecionado = arquivo.files[0];
+  if (!selecionado) return;
+  if (selecionado.size > 5 * 1024 * 1024) {
+    $('#status').textContent = 'O arquivo é grande demais. Envie um de até 5 MB.';
+    return;
+  }
+
+  botaoAnalisar.disabled = true;
+  arquivo.disabled = true;
+  $('#resultado').hidden = true;
+  scanner.classList.remove('lendo', 'pronto');
+  void scanner.offsetWidth;
+  scanner.classList.add('lendo');
+  $('#status').textContent = 'Enviando e analisando o documento…';
+
+  try {
+    const corpo = new FormData();
+    corpo.append('arquivo', selecionado);
+    const resposta = await fetch(`${API_BASE}/analisar`, { method: 'POST', body: corpo });
+    const texto = await resposta.text();
+    let dados;
+    try {
+      dados = JSON.parse(texto);
+    } catch {
+      throw new Error('O servidor retornou uma resposta inválida.');
+    }
+    if (!resposta.ok) {
+      throw new Error(typeof dados.detail === 'string' ? dados.detail : 'Não foi possível analisar o documento.');
+    }
+
+    mostrarAnalise(dados);
     scanner.classList.replace('lendo', 'pronto');
-    $('#status').textContent = 'Análise de exemplo concluída.';
-    $('#achados').replaceChildren(...DOCS[botao.dataset.doc].map(([t, d]) => {
-      const div = document.createElement('div');
-      div.append(criar('dt', t), criar('dd', d));
-      return div;
-    }));
-    $('#resultado').hidden = false;
-    if (!matchMedia('(min-width: 900px)').matches) $('#status').scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' });
-  };
+    $('#status').textContent = dados.legivel
+      ? 'Análise concluída.'
+      : 'Não foi possível reconhecer o documento.';
+    if (!matchMedia('(min-width: 900px)').matches) {
+      $('#status').scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' });
+    }
+  } catch (erro) {
+    scanner.classList.remove('lendo');
+    $('#status').textContent = erro instanceof TypeError
+      ? 'Não consegui conectar ao backend. Verifique se o servidor está iniciado.'
+      : erro.message;
+  } finally {
+    arquivo.disabled = false;
+    botaoAnalisar.disabled = !arquivo.files[0];
+  }
 });
 
 // Progresso dos passos

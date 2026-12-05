@@ -1,16 +1,26 @@
 from fastapi import FastAPI, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
 
 from fontes import FONTES
 from ia import extrair, explicar, ErroAnalise
 
+RAIZ = Path(__file__).resolve().parent.parent
 app = FastAPI()
 app.add_middleware(CORSMiddleware, allow_origins=["*"],
                    allow_methods=["*"], allow_headers=["*"])
+app.mount("/frontend", StaticFiles(directory=RAIZ / "frontend"), name="frontend")
 
 AVISO = "Informação orientativa. Confirme no órgão responsável."
 TIPOS = {"application/pdf", "image/png", "image/jpeg", "image/webp"}
 LIMITE = 5 * 1024 * 1024  # 5 MB
+
+
+@app.get("/", include_in_schema=False)
+def inicio():
+    return FileResponse(RAIZ / "index.html")
 
 
 @app.get("/saude")
