@@ -1,0 +1,51 @@
+[
+  {
+    "id": "ipva_df_01",
+    "titulo": "O que é o IPVA e quem paga",
+    "orgao": "SERASA",
+    "link": "https://www.serasa.com.br/carteira-digital/blog/ipva-para-que-serve-esse-imposto/",
+    "data_consulta": "2026-12-04",
+    "arquivo": "ipva_df_01.txt"
+  },
+  {
+    "id": "ipva_df_02",
+    "titulo": "Prazos e formas de pagamento do IPVA",
+    "orgao": "Secretaria de Economia do DF",
+    "link": "https://www.economia.df.gov.br/w/gdf-define-datas-para-o-pagamento-do-ipva-2026",
+    "data_consulta": "2026-12-04",
+    "arquivo": "ipva_df_02.txt"
+  },
+  {
+    "id": "ipva_df_03",
+    "titulo": "Atraso no IPVA: multa, juros e dívida ativa",
+    "orgao": "SERASA",
+    "link": "https://www.serasa.com.br/carteira-digital/blog/ipva-caduca/",
+    "data_consulta": "2026-12-04",
+    "arquivo": "ipva_df_03.txt"
+  },
+  {
+    "id": "ipva_df_04",
+    "titulo": "Como regularizar um débito de IPVA",
+    "orgao": "Secretaria de Economia do DF / Receita do DF",
+    "link": "https://www.economia.df.gov.br/w/como-verificar-pendencias-tributarias-e-emitir-novos-boletos-em-canais-digitais-do-gdf",
+    "links_extras": [
+      "https://mobile.receita.fazenda.df.gov.br/aplicacoes/CartaServicos/servico.cfm?codTipoPessoa=6&codServico=530&codSubCategoria=65",
+      "https://www.pg.df.gov.br/debitos-inscritos-em-divida-ativa/",
+      "https://www.receita.fazenda.df.gov.br/"
+    ],
+    "data_consulta": "2026-12-04",
+    "arquivo": "ipva_df_04.txt"
+  },
+  {
+    "id": "ipva_df_05",
+    "titulo": "Documentos necessários",
+    "orgao": "Receita do DF (Secretaria de Economia)",
+    "link": "https://www.receita.fazenda.df.gov.br/aplicacoes/CartaServicos/servico.cfm?codTipoPessoa=6&codServico=427&codSubCategoria=193",
+    "links_extras": [
+      "https://www.receita.fazenda.df.gov.br/aplicacoes/CartaServicos/servico.cfm?codTipoPessoa=7&codServico=483&codSubCategoria=192",
+      "https://www.nahora.df.gov.br/secretaria-de-estado-de-fazenda-do-distrito-federal"
+    ],
+    "data_consulta": "2026-12-04",
+    "arquivo": "ipva_df_05.txt"
+  }
+]
