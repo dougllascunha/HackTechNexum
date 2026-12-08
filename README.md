@@ -4,7 +4,7 @@ Assistente com IA para ajudar cidadãos e pequenos empreendedores (escopo inicia
 
 ## Estrutura do repositório
 - `backend/`: servidor Python (FastAPI), chamadas de IA, leitura de fontes oficiais e prompts.
-- `app/`: aplicativo em Flutter (Dart).
+- `app/`: aplicativo em js (css, html).
 - `documentos/`: documentos fictícios para testes (PNG e PDF) — nunca usar dados reais.
 
 ## Executar frontend e backend juntos
